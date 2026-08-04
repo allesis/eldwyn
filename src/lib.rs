@@ -5,6 +5,7 @@ use crate::{
 
 mod dfa;
 mod error;
+pub mod parser;
 
 pub struct Regex {
     dfa: Dfa,
