@@ -6,6 +6,7 @@ pub struct Tokenizer {
     input: Vec<u8>,
 }
 
+#[derive(Debug)]
 pub enum Token {
     Symbol(char),
     RightBracket,
