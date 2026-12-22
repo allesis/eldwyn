@@ -32,16 +32,22 @@ impl Parser {
     }
 
     pub fn parse(mut self) -> ParseTree {
-        if let Some(cur_sym) = self.tokenizer.next() {
-            let root = match cur_sym {
+        let mut pattern = Vec::new();
+
+        while let Some(cur_sym) = self.tokenizer.next() {
+            pattern.push(match cur_sym {
                 Token::Symbol(c) => ParseNode::Symbol(c),
                 _ => todo!(),
-            };
-
-            ParseTree { root: Some(root) }
-        } else {
-            ParseTree { root: None }
+            });
         }
+
+        let root = if pattern.is_empty() {
+            None
+        } else {
+            Some(ParseNode::Concatenation(pattern))
+        };
+
+        ParseTree { root }
     }
 }
 
