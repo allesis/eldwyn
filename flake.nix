@@ -56,6 +56,7 @@
           bacon
           clippy
           taplo
+          woke
         ];
 
         env = {
