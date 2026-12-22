@@ -1,6 +1,99 @@
+use eldwyn::parser::token::{Token, Tokenizer};
+
 #[test]
-fn can_tokenize() {
-    use eldwyn::parser::token::{Token, Tokenizer};
+fn doesnt_halt_and_catch_fire() {
+    let input = "";
+    let _ = Tokenizer::from(input);
+}
+
+#[test]
+fn can_tokenize_symbols() {
+    let input = "a1-<;";
+    let tokenizer = Tokenizer::from(input);
+
+    let expected_tokens = vec![
+        Token::Symbol('a'),
+        Token::Symbol('1'),
+        Token::Symbol('-'),
+        Token::Symbol('<'),
+        Token::Symbol(';'),
+    ];
+
+    let actual_tokens: Vec<Token> = tokenizer.collect();
+
+    assert_eq!(actual_tokens, expected_tokens);
+}
+
+#[test]
+fn can_tokenize_brackets() {
+    let input = "[]";
+    let tokenizer = Tokenizer::from(input);
+
+    let expected_tokens = vec![Token::Symbol('['), Token::Symbol(']')];
+
+    let actual_tokens: Vec<Token> = tokenizer.collect();
+
+    assert_eq!(actual_tokens, expected_tokens);
+}
+
+#[test]
+fn can_tokenize_many_brackets() {
+    let input = "[[][[]][]][[";
+    let tokenizer = Tokenizer::from(input);
+
+    let expected_tokens = vec![
+        Token::Symbol('['),
+        Token::Symbol('['),
+        Token::Symbol(']'),
+        Token::Symbol('['),
+        Token::Symbol('['),
+        Token::Symbol(']'),
+        Token::Symbol(']'),
+        Token::Symbol('['),
+        Token::Symbol(']'),
+        Token::Symbol(']'),
+        Token::Symbol('['),
+        Token::Symbol('['),
+    ];
+
+    let actual_tokens: Vec<Token> = tokenizer.collect();
+
+    assert_eq!(actual_tokens, expected_tokens);
+}
+
+#[test]
+fn can_tokenize_kleene_star() {
+    let input = "*";
+    let tokenizer = Tokenizer::from(input);
+
+    let expected_tokens = vec![Token::Symbol('*')];
+
+    let actual_tokens: Vec<Token> = tokenizer.collect();
+
+    assert_eq!(actual_tokens, expected_tokens);
+}
+
+#[test]
+fn can_tokenize_man_kleene_stars() {
+    let input = "******";
+    let tokenizer = Tokenizer::from(input);
+
+    let expected_tokens = vec![
+        Token::Symbol('*'),
+        Token::Symbol('*'),
+        Token::Symbol('*'),
+        Token::Symbol('*'),
+        Token::Symbol('*'),
+        Token::Symbol('*'),
+    ];
+
+    let actual_tokens: Vec<Token> = tokenizer.collect();
+
+    assert_eq!(actual_tokens, expected_tokens);
+}
+
+#[test]
+fn can_tokenize_mixed_symbols() {
     let input = "a[bc]*d";
 
     let tokenizer = Tokenizer::from(input);
@@ -17,12 +110,11 @@ fn can_tokenize() {
 
     let actual_tokens: Vec<Token> = tokenizer.collect();
 
-    assert!(actual_tokens == expected_tokens);
+    assert_eq!(actual_tokens, expected_tokens);
 }
 
 #[test]
-fn tokenizes_multiple_left_brackets() {
-    use eldwyn::parser::token::{Token, Tokenizer};
+fn tokenization_maintains_order_of_tokens() {
     let input = "a[[bc][]*d";
 
     let tokenizer = Tokenizer::from(input);
@@ -42,5 +134,5 @@ fn tokenizes_multiple_left_brackets() {
 
     let actual_tokens: Vec<Token> = tokenizer.collect();
 
-    assert!(actual_tokens == expected_tokens);
+    assert_eq!(actual_tokens, expected_tokens);
 }
