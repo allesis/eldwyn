@@ -14,7 +14,7 @@ fn can_parse_single_symbols() {
     let actual = parser.parse();
 
     let expected = ParseTree {
-        root: Some(ParseNode::Symbol('a')),
+        root: Some(ParseNode::Concatenation(vec![ParseNode::Symbol('a')])),
     };
     assert_eq!(actual, expected);
 }
